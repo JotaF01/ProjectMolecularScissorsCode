@@ -41,4 +41,8 @@ To run the tests.
 
 ## Project Files
 
-The project consists of several files that work together to implement and validate the EcoRI recognition scanner. The EcoRIScannerDFA.jff file contains the DFA designed in JFLAP and provides a graphical representation of the automaton. The DNA scanning functionality is implemented in scanner.py, which reads a sequence only once and reports the starting positions of all detected sites. To ensure correctness, test_ecori.py inlcudes 15 test covering the main functionality of the project.
+The project consists of several files that work together to implement and validate the EcoRI recognition scanner. The EcoRIScannerDFA.jff file contains the DFA designed in JFLAP and provides a graphical representation of the automaton. The DNA scanning functionality is implemented in scanner.py, which reads a sequence only once and reports the starting positions of all detected sites. To ensure correctness, test_ecori.py includes 15 test covering the main functionality of the project.
+
+## Use of AI tools
+
+I used Claude (Anthropic) as a guide during development of the project and to help me debug errors.
