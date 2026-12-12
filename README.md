@@ -24,8 +24,12 @@ more than finite memory?
 
 M = (Q,Σ,δ,qo,F) 
 Σ = { A, C, G, T} 
-Q = {q0, q1, .. , q6} 
-Start q0, F={q6} 
+For EcoRI and BamHI, Q = {q0, q1, .. , q6} 
+For HincII, Q = {q0, q1, .. , q7}
+Start q0.
+
+Accepting states are q6 for EcoRI and BamHI, and q7 for HincII.
+
 Key transitions = any G goes to q1, because it can start a new site, any other wrong letter 
 goes back to q0. 
 
@@ -36,12 +40,27 @@ Requires Python 3.10 or newer.
 ```bash
 pip install -r requirements.txt
 python -m pytest -v
+cd src
+python run_puc19.py
 ```
 To run the tests.
 
 ## Project Files
 
-The project consists of several files that work together to implement and validate the EcoRI recognition scanner. The EcoRIScannerDFA.jff file contains the DFA designed in JFLAP and provides a graphical representation of the automaton. The DNA scanning functionality is implemented in scanner.py, which reads a sequence only once and reports the starting positions of all detected sites. To ensure correctness, test_ecori.py includes 15 test covering the main functionality of the project.
+The project consists of several files that work together to implement and validate the restriction enzyme scanners.:
+
+- BamHIScannerDFA.jff
+- HincIIScannerDFA.jff
+- dfa.py
+- jflap.py
+- run_puc19.py
+- test_enzymes.py
+
+## Data
+
+To test the automata, I used the pUC19 plasmid sequence obtained from NCBI GenBank. The sequence was scanned with EcoRI, BamHI, and HincII DFAs, and th results were saved for analysis.
+
+The EcoRI site was found at position 396, the BamHI 417 and the HincII 429. These positions matched the results from NEBcutter, showing that the automata correctly identifed the restriction sites in the DNA sequence.
 
 ## Use of AI tools
 

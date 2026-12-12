@@ -3,6 +3,8 @@ import pytest
 
 from dfa import SiteDFA, PatternDFA
 from scanner import scan
+from pathlib import Path
+from run_puc19 import load_plasmid, find_sites
 
 SITES = {"EcoRI": "GAATTC","BamHI": "GGATCC", "HincII": "GTYRAC"}
 MACHINES = {enzyme: PatternDFA(site) for enzyme, site in SITES.items()}
@@ -75,5 +77,10 @@ def test_full_coverage_against_regex(enzyme):
         tested += 1
     assert tested == 4 * len(all_states), "some transition was skipped"
 
+PUC19 = load_plasmid(Path(__file__).parent.parent / "data" / "pUC19.fasta")
+NEBCUTTER = {"EcoRI":[396],"BamHI":[417],"HincII":[429]}
 
+@pytest.mark.parametrize("enzyme",NEBCUTTER.keys())
+def test_puc19_mathces_nebcutter(enzyme):
+    assert find_sites(MACHINES[enzyme],PUC19)== NEBCUTTER[enzyme]
         
