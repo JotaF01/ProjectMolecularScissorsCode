@@ -52,3 +52,12 @@ def test_jflap_matches_code():
     assert start == ECORI.start
     assert finals == {ECORI.final}
     assert delta == ECORI.delta
+
+BAMHI_FILE = Path(__file__).parent.parent / "jflap" / "BamHIScannerDFA.jff"
+BAMHI = SiteDFA("GGATCC")
+
+def test_bamhi_jflap_matches_code():
+    delta, start, finals = load_jff(BAMHI_FILE)
+    assert start == BAMHI.start
+    assert finals == {BAMHI.final}
+    assert delta == BAMHI.delta

@@ -31,3 +31,29 @@ if __name__=="__main__":
     print(ecori.accepts("AAGAATTC"))
     print(ecori.accepts("GAATT"))
     print(ecori.accepts("GAATTCA"))
+
+
+def show_cases(dfa, cases):
+    for word, expected in cases:
+        got = dfa.accepts(word)
+        print(f"{word:10} expected={expected} got={got}")
+
+def show_table(dfa):
+    print("   A  C  G  T")
+    for state in range(len(dfa.site)+1):
+        targets = []
+        for a in "ACGT":
+            targets.append("q" + str(dfa.delta[(state, a)]))
+        print(f"q{state}  " + "  ".join(targets))
+
+if __name__=="__main__":
+    bamhi = SiteDFA("GGATCC")
+
+    show_cases(bamhi, [
+        ("GGATCC", True),
+        ("TTGGATCC", True),
+        ("GGATC", False),
+        ("GAATTC", False),
+    ])
+    print()
+    show_table(bamhi)
