@@ -1,0 +1,5 @@
+pUC19 length: 2686 bp
+
+EcoRI(GAATTC): 1 site(s) at [396]['GAATTC']
+BamHI(GGATCC): 1 site(s) at [417]['GGATCC']
+HincII(GTYRAC): 1 site(s) at [429]['GTCGAC']
