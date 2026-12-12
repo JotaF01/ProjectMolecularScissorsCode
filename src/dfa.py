@@ -40,7 +40,7 @@ def show_cases(dfa, cases):
 
 def show_table(dfa):
     print("   A  C  G  T")
-    for state in range(len(dfa.site)+1):
+    for state in range(len(dfa.delta)//4):
         targets = []
         for a in "ACGT":
             targets.append("q" + str(dfa.delta[(state, a)]))
@@ -57,3 +57,70 @@ if __name__=="__main__":
     ])
     print()
     show_table(bamhi)
+
+IUPAC_CODES = {
+    "A":{"A"}, "C":{"C"},"G":{"G"},"T":{"T"},
+    "R":{"A","G"},
+    "Y":{"C","T"},
+}
+
+class PatternDFA:
+
+    def __init__(self,site,alphabet="ACGT"):
+        self.site = site
+        self.alphabet = alphabet
+        self.positions = [IUPAC_CODES[letter]for letter in site]
+        self.subsets = []
+        self.delta = {}
+        self._build()
+
+    def _nfa_move(self,subset,base):
+        result = {0}
+        for state in subset:
+            if state < len(self.site)and base in self.positions[state]:
+                result.add(state + 1)
+        return frozenset(result)
+
+    def _build(self):
+        ids = {}
+        queue = [frozenset({0})]
+        ids[queue[0]] = 0
+
+        for subset in queue:
+            current = ids[subset]
+            for base in self.alphabet:
+                nxt = self._nfa_move(subset,base)
+                if nxt not in ids:
+                    ids[nxt] = len(queue)
+                    queue.append(nxt)
+                self.delta[(current,base)] = ids[nxt]
+
+        self.subsets = queue
+        self.start = 0
+        for subset in queue:
+            if len(self.site) in subset:
+                self.final = ids[subset]
+
+    def accepts(self,word):
+        state = self.start
+        for base in word:
+            state = self.delta[(state,base)]
+        return state == self.final
+
+if __name__=="__main__":
+    hincii = PatternDFA("GTYRAC")
+
+    show_cases(hincii, [
+        ("GTCAAC", True),
+        ("GTCGAC", True),
+        ("GTTAAC", True),
+        ("GTTGAC", True),
+        ("AGTCAAC", True),
+        ("GTGCAC", False),
+    ])
+
+    print()
+    for state, subset in enumerate(hincii.subsets):
+        print(f"q{state} = {sorted(subset)}")
+    print()
+    show_table(hincii)

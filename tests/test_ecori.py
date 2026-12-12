@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from dfa import SiteDFA
+from dfa import SiteDFA, PatternDFA
 from jflap import load_jff
 from scanner import scan
 
@@ -61,3 +61,12 @@ def test_bamhi_jflap_matches_code():
     assert start == BAMHI.start
     assert finals == {BAMHI.final}
     assert delta == BAMHI.delta
+
+HINCII_FILE = Path(__file__).parent.parent / "jflap" / "HincIIScannerDFA.jff"
+HINCII = PatternDFA("GTYRAC")
+
+def test_hincii_jflap_matches_code():
+    delta, start, finals = load_jff(HINCII_FILE)
+    assert start == HINCII.start
+    assert finals == {HINCII.final}
+    assert delta == HINCII.delta
