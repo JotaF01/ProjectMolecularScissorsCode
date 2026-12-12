@@ -34,7 +34,7 @@ goes back to q0.
 Requires Python 3.10 or newer.
 
 ```bash
-pip install pytest
+pip install -r requirements.txt
 python -m pytest -v
 ```
 To run the tests.
