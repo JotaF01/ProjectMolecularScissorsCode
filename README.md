@@ -64,4 +64,4 @@ The EcoRI site was found at position 396, the BamHI 417 and the HincII 429. Thes
 
 ## Use of AI tools
 
-I used Claude (Anthropic) as a guide during development of the project and to help me debug errors.
+I used Claude (Anthropic) as a support tool to brainstorm the topic, discuss ideas and organize my options, also used as a guide during the development of the project and to help me debug errors in the code.
